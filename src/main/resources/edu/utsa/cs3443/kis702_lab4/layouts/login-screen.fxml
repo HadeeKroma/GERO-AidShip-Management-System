@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.utsa.cs3443.kis702_lab4.LoginScreenController"
+      alignment="CENTER"
+      spacing="12"
+      prefWidth="500"
+      prefHeight="550"
+      style="-fx-background-color: #f1f5f9;">
+
+    <padding>
+        <Insets top="25" bottom="25"
+                left="35" right="35"/>
+    </padding>
+
+    <ImageView fitWidth="420"
+               fitHeight="205"
+               preserveRatio="true">
+        <image>
+            <Image url="@../images/Logo.png"/>
+        </image>
+    </ImageView>
+
+    <Label text="GERO AidShip Management"
+           style="-fx-font-size: 24px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: #123456;"/>
+
+    <Label text="Authorized Personnel Login"
+           style="-fx-font-size: 15px;"/>
+
+    <Label text="Username"/>
+
+    <TextField fx:id="usernameField"
+               promptText="Enter username"
+               maxWidth="320"
+               prefHeight="36"/>
+
+    <Label text="Password"/>
+
+    <PasswordField fx:id="passwordField"
+                   promptText="Enter password"
+                   maxWidth="320"
+                   prefHeight="36"/>
+
+    <Button text="Login"
+            onAction="#handleLogin"
+            defaultButton="true"
+            prefWidth="320"
+            prefHeight="40"
+            style="-fx-background-color: #1261a0;
+                   -fx-text-fill: white;
+                   -fx-font-size: 15px;
+                   -fx-font-weight: bold;"/>
+
+    <Label fx:id="errorLabel"
+           text=""
+           maxWidth="350"
+           wrapText="true"
+           style="-fx-text-fill: #b91c1c;
+                  -fx-font-size: 13px;"/>
+
+</VBox>

@@ -1,0 +1,155 @@
+@startuml
+skinparam classAttributeIconSize 0
+package Application {
+class AidShipApplication {
+- stage: Stage
+- currentUser: User
++ start(Stage primaryStage): void
++ showLoginScreen(): void
++ showMainScreen(): void
+- switchScreen(String fileName): void
++ getCurrentUser(): User
++ setCurrentUser(User user): void
++ logout(): void
++ main(String[] args): void
+}
+}
+package View {
+artifact "login-screen.fxml" as LoginView
+artifact "main-screen.fxml" as MainView
+}
+package Controller {
+class LoginScreenController {
+- usernameField: TextField
+- passwordField: PasswordField
+- errorLabel: Label
++ initialize(): void
+- handleLogin(): void
+}
+class MainScreenController {
+- welcomeLabel: Label
+- statusLabel: Label
+- searchField: TextField
+- shipListView: ListView<AidShip>
+- sortNameRadio: RadioButton
+- sortRegistrationRadio: RadioButton
+- manager: AidShipManager
++ initialize(): void
+- refreshList(): void
+- dataAvailable(): boolean
+- showStatus(String message, boolean error): void
+- handleViewAll(): void
+- handleFind(): void
+- handleDelete(): void
+- handleSortByName(): void
+- handleSortByRegistration(): void
+- handleLogout(): void
+}
+}
+package Model {
+class User {
+- username: String
+- password: String
+- FILE_PATH: String
++ getUsername(): String
++ setUsername(String username): void
++ getPassword(): String
++ setPassword(String password): void
++ loadUsers(): ArrayList<User>
++ authenticate(String username, String password): User
++ toString(): String
+}
+class Person {
+- firstName: String
+- lastName: String
+- email: String
+- phoneNumber: String
++ getFirstName(): String
++ setFirstName(String firstName): void
++ getLastName(): String
++ setLastName(String lastName): void
++ getEmail(): String
++ setEmail(String email): void
++ getPhoneNumber(): String
++ setPhoneNumber(String phoneNumber): void
++ toString(): String
+}
+class AidShipManager {
+- aidShips: ArrayList<AidShip>
+- FILE_PATH: String
+- HEADER: String
++ getAidShips(): ArrayList<AidShip>
++ setAidShips(ArrayList<AidShip> aidShips): void
++ loadAidShips(): void
++ findAidShip(String registrationNumber): AidShip
++ deleteAidShip(String registrationNumber): boolean
++ saveAidShips(): void
++ sortByName(): void
++ sortByRegistrationNumber(): void
++ toString(): String
+}
+class AidShip {
+- aidType: String
+- aidCapacity: int
+- hasHelipad: boolean
++ getAidType(): String
++ setAidType(String aidType): void
++ getAidCapacity(): int
++ setAidCapacity(int aidCapacity): void
++ getHasHelipad(): boolean
++ setHasHelipad(boolean hasHelipad): void
++ provideEmergencySupport(): String
++ toCSV(): String
++ toString(): String
+}
+abstract class Ship {
+- name: String
+- registrationNumber: String
+- tonnage: double
+- crewSize: int
+- port: String
++ getName(): String
++ setName(String name): void
++ getRegistrationNumber(): String
++ setRegistrationNumber(String registrationNumber): void
++ getTonnage(): double
++ setTonnage(double tonnage): void
++ getCrewSize(): int
++ setCrewSize(int crewSize): void
++ getPort(): String
++ setPort(String port): void
++ getCurrentLocation(): String
++ navigateTo(String destination): void
++ toString(): String
+}
+interface Navigable {
++ getCurrentLocation(): String
++ navigateTo(String destination): void
+}
+interface EmergencySupport {
++ getAidType(): String
++ provideEmergencySupport(): String
+}
+}
+package Data {
+artifact "users.csv" as UsersCSV
+artifact "aid_ships.csv" as ShipsCSV
+}
+User --|> Person
+AidShip --|> Ship
+Ship ..|> Navigable
+AidShip ..|> EmergencySupport
+AidShipManager --> AidShip : 0..*
+MainScreenController --> AidShipManager : manages
+MainScreenController ..> AidShip : displays
+LoginScreenController ..> User : authenticates
+AidShipApplication --> User : session
+LoginScreenController ..> AidShipApplication : navigation
+MainScreenController ..> AidShipApplication : logout
+AidShipApplication ..> LoginView : loads
+AidShipApplication ..> MainView : loads
+LoginView ..> LoginScreenController : controller
+MainView ..> MainScreenController : controller
+User ..> UsersCSV : reads
+AidShipManager ..> ShipsCSV : reads/writes
+@enduml

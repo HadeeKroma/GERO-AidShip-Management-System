@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.utsa.cs3443.kis702_lab4.MainScreenController"
+      spacing="15"
+      prefWidth="950"
+      prefHeight="600"
+      style="-fx-background-color: #f1f5f9;">
+
+    <padding>
+        <Insets top="20" bottom="20"
+                left="20" right="20"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15">
+
+        <Label text="GERO Fleet Management"
+               style="-fx-font-size: 25px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #123456;"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="Logout"
+                onAction="#handleLogout"
+                prefWidth="90"
+                prefHeight="35"
+                style="-fx-background-color: #b91c1c;
+                       -fx-text-fill: white;
+                       -fx-font-weight: bold;"/>
+
+    </HBox>
+
+    <Label fx:id="welcomeLabel"
+           text="Welcome"
+           style="-fx-font-size: 16px;
+                  -fx-text-fill: #475569;"/>
+
+    <Separator/>
+
+    <Label text="Search and Manage Ships"
+           style="-fx-font-size: 17px;
+                  -fx-font-weight: bold;"/>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+
+        <Label text="Registration Number:"/>
+
+        <TextField fx:id="searchField"
+                   promptText="Enter registration number"
+                   prefWidth="230"/>
+
+        <Button text="Find Ship"
+                onAction="#handleFind"/>
+
+        <Button text="Delete Ship"
+                onAction="#handleDelete"/>
+
+        <Button text="View All"
+                onAction="#handleViewAll"/>
+
+    </HBox>
+
+    <Separator/>
+
+    <HBox spacing="15" alignment="CENTER_LEFT">
+
+        <Label text="Sort by:"
+               style="-fx-font-weight: bold;"/>
+
+        <fx:define>
+            <ToggleGroup fx:id="sortGroup"/>
+        </fx:define>
+
+        <RadioButton fx:id="sortNameRadio"
+                     text="Ship Name"
+                     toggleGroup="$sortGroup"
+                     onAction="#handleSortByName"/>
+
+        <RadioButton fx:id="sortRegistrationRadio"
+                     text="Registration Number"
+                     toggleGroup="$sortGroup"
+                     onAction="#handleSortByRegistration"/>
+
+    </HBox>
+
+    <Label text="Aid Ships Currently in Service"
+           style="-fx-font-size: 18px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: #123456;"/>
+
+    <ListView fx:id="shipListView"
+              VBox.vgrow="ALWAYS"/>
+
+    <Label fx:id="statusLabel"
+           text=""
+           wrapText="true"
+           style="-fx-font-size: 13px;"/>
+
+</VBox>
